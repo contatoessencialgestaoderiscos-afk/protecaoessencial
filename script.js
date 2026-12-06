@@ -42,10 +42,23 @@ quoteForm.addEventListener('submit',event=>{
   const url=buildQuotationUrl(data);
   if(window.fbq){fbq('track','Lead',{content_name:data.insurance});}
   if(window.gtag){gtag('event','generate_lead',{seguro:data.insurance});}
+  saveLead(data);
   const win=window.open(url,'_blank','noopener');
   showQuoteSent(url);
   if(!win)setTimeout(()=>window.location.assign(url),300);
 });
+/* Cópia do lead por e-mail (chega mesmo se a pessoa não enviar no WhatsApp) */
+const LEAD_ENDPOINT='https://formsubmit.co/ajax/contatoessencialgestaoderiscos@gmail.com';
+function saveLead(data){
+  const payload={
+    _subject:'Novo lead do site: '+data.insurance+' · '+data.name,
+    _template:'table',_captcha:'false',
+    Seguro:data.insurance,Nome:data.name,WhatsApp:data.phone,'Cidade / estado':data.city,
+    'E-mail':data.email||'-',Mensagem:data.details||'-',
+    Origem:location.href,Enviado:new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})
+  };
+  try{fetch(LEAD_ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)}).catch(()=>{});}catch(e){}
+}
 function showQuoteSent(url){
   let box=quoteForm.querySelector('.form-sent');
   if(!box){box=document.createElement('div');box.className='form-sent';box.setAttribute('role','status');quoteForm.appendChild(box);}
