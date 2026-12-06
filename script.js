@@ -42,8 +42,16 @@ quoteForm.addEventListener('submit',event=>{
   const url=buildQuotationUrl(data);
   if(window.fbq){fbq('track','Lead',{content_name:data.insurance});}
   if(window.gtag){gtag('event','generate_lead',{seguro:data.insurance});}
-  setTimeout(()=>window.location.assign(url),300);
+  const win=window.open(url,'_blank','noopener');
+  showQuoteSent(url);
+  if(!win)setTimeout(()=>window.location.assign(url),300);
 });
+function showQuoteSent(url){
+  let box=quoteForm.querySelector('.form-sent');
+  if(!box){box=document.createElement('div');box.className='form-sent';box.setAttribute('role','status');quoteForm.appendChild(box);}
+  box.innerHTML='<b>Quase lá!</b> Abrimos o WhatsApp com a sua mensagem pronta. É só tocar em <b>enviar</b> por lá. Se não abriu, <a target="_blank" rel="noopener noreferrer">clique aqui</a>.';
+  box.querySelector('a').href=url;
+}
 
 /* Cliques no WhatsApp (fora do formulário) */
 document.querySelectorAll('a[href*="wa.me/"]').forEach(link=>link.addEventListener('click',()=>{if(window.fbq)fbq('track','Contact');if(window.gtag)gtag('event','clique_whatsapp');}));
