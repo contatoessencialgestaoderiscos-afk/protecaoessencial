@@ -48,7 +48,7 @@ quoteForm.addEventListener('submit',event=>{
   setTimeout(()=>window.location.assign(url),400);
 });
 /* Guarda o lead no Notion da Essencial. Se falhar, o WhatsApp abre do mesmo jeito. */
-const LEAD_ENDPOINT='';
+const LEAD_ENDPOINT='https://script.google.com/macros/s/AKfycbyd4Xm0IH6V9zHuuGNPm8uP1HRCuhP6Of4Wme7WrP-dqo0DYhBcNsaIWkZWXRZbjIZM2Q/exec';
 function saveLead(data){
   if(!LEAD_ENDPOINT)return;
   try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).catch(()=>{});}catch(e){}
