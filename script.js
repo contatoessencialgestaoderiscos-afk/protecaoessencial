@@ -43,9 +43,16 @@ quoteForm.addEventListener('submit',event=>{
   const url=buildQuotationUrl(data);
   if(window.fbq){fbq('track','Lead',{content_name:data.insurance});}
   if(window.gtag){gtag('event','generate_lead',{seguro:data.insurance});}
+  saveLead(data);
   showQuoteSent(url);
   setTimeout(()=>window.location.assign(url),400);
 });
+/* Guarda o lead no Notion da Essencial. Se falhar, o WhatsApp abre do mesmo jeito. */
+const LEAD_ENDPOINT='';
+function saveLead(data){
+  if(!LEAD_ENDPOINT)return;
+  try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).catch(()=>{});}catch(e){}
+}
 function showQuoteSent(url){
   let box=quoteForm.querySelector('.form-sent');
   if(!box){box=document.createElement('div');box.className='form-sent';box.setAttribute('role','status');quoteForm.appendChild(box);}
