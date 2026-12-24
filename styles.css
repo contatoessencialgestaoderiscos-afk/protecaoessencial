@@ -260,3 +260,39 @@ nav a:not(.btn):hover{opacity:1;text-decoration:underline;text-underline-offset:
 .form-sent a{color:inherit;font-weight:700}
 @media (max-width:1040px){.strip-track{scroll-padding-inline:24px}}
 @media (max-width:560px){.strip-track{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}}
+
+/* consentimento e privacidade */
+.footer-links{flex-wrap:wrap}
+.footer-links button{font:inherit;font-size:15px;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.footer-links button:hover{color:#fff}
+.form .check{flex-direction:row;align-items:flex-start;gap:10px}
+.form .check input{width:20px;height:20px;flex:none;margin-top:1px;padding:0;accent-color:var(--cob)}
+.note a{color:var(--cob2)}
+.consent{position:fixed;left:22px;bottom:22px;z-index:70;width:min(440px,100% - 44px);max-height:calc(100vh - 44px);overflow:auto;background:#fff;color:var(--graf);border-radius:var(--r);padding:22px;box-shadow:0 24px 70px rgba(4,20,49,.35);font-size:15px;line-height:1.5}
+.consent[hidden],.consent-options[hidden]{display:none}
+.consent b{color:var(--navy)}
+.consent a{color:var(--cob2)}
+.consent-options{display:grid;gap:12px;margin-top:16px}
+.consent-options label{display:flex;align-items:center;gap:10px}
+.consent-options input{width:20px;height:20px;flex:none;accent-color:var(--cob)}
+.consent-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.consent-btn{flex:1;font:inherit;font-weight:600;min-height:46px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--cob2);background:#fff;color:var(--cob2);cursor:pointer}
+.consent-btn:hover{background:#e8f1ff}
+.consent-link{font:inherit;color:var(--muted);background:none;border:0;padding:10px 6px;text-decoration:underline;cursor:pointer}
+.legal{max-width:800px;padding:150px 0 100px}
+.legal h1{font-size:clamp(40px,6vw,64px);margin-bottom:18px}
+.legal h2{font-size:clamp(26px,3vw,34px);margin:52px 0 16px}
+.legal ul{padding-left:22px}
+.legal li{margin-bottom:10px}
+.legal p+ul{margin-top:14px}
+.legal ul+p{margin-top:14px}
+.legal a{color:var(--cob2)}
+.legal-date{color:var(--muted);font-size:16px}
+.legal-summary{background:var(--off);border-radius:var(--r);padding:26px 28px;margin-top:30px}
+.legal button{font:inherit;font-weight:600;color:var(--cob2);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+@media (max-width:560px){
+  .consent{left:12px;bottom:12px;width:calc(100% - 24px);padding:18px}
+  .legal{padding:120px 0 80px}
+}
+
+@media print{.site-header{position:static}.legal{padding:30px 0}.consent,.wa-float,.footer-links{display:none}}

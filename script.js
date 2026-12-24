@@ -32,6 +32,7 @@ function buildQuotationUrl(data){
   const lines=['Olá, Essencial! Vim pelo formulário do site e quero ver meu valor.','','Seguro: '+data.insurance,'Nome: '+data.name,'WhatsApp: '+data.phone,'Cidade / estado: '+data.city];
   if(data.email)lines.push('E-mail: '+data.email);
   if(data.details)lines.push('','Sobre mim:',data.details);
+  if(data.news)lines.push('','Aceito receber dicas e novidades da Essencial.');
   return 'https://wa.me/5521991959786?text='+encodeURIComponent(lines.join('\n'));
 }
 quoteForm.addEventListener('submit',event=>{
